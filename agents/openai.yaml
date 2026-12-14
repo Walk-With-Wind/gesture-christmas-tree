@@ -1,0 +1,4 @@
+interface:
+  display_name: "手势圣诞树相册"
+  short_description: "制作支持手势绽放、玻璃相框和沉浸浏览的三维粒子圣诞树网页"
+  default_prompt: "用 $gesture-christmas-tree 把我的照片做成一个支持手势和触屏的圣诞树相册网页。"

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030519">
+  <title>冬日相册</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="15" rx="2.5"/><path d="m5 15 4-4 3 3 4-5 5 6M2 7v11q0 3 3 3h12"/><circle cx="10" cy="7.8" r="1.25"/></symbol>
+    <symbol id="hand" viewBox="0 0 24 24"><path d="M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7.5c0 4-2.4 7-6.7 7-3.6 0-5-1.6-7-4.9l-2.5-4.4C1.5 9.7 4 8.4 5.6 11L7 13Z"/></symbol>
+    <symbol id="shine" viewBox="0 0 24 24"><path d="M10 4c1.3 7.4 2.3 8.1 8 9-5.7 1.1-6.7 1.6-8 9-1.3-7.4-2.3-7.9-8-9 5.7-.9 6.7-1.6 8-9ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="corners" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path d="M12 8v8m-4-4h8"/></symbol>
+    <symbol id="sprig" viewBox="0 0 118 35">
+      <path d="M3 25Q65 37 109 10M74 24q14-5 18-17M48 27q11 1 20-14M63 26q13 1 21 5M31 28q10-1 14-9M94 18l18 3"/>
+      <g fill="currentColor" stroke="none"><path d="M84 18Q85 6 95 3q-2 10-11 15ZM55 26q1-11 15-17-5 13-15 17ZM66 26q16-2 24 7-12 0-24-7ZM35 28q1-9 13-13-6 11-13 13ZM93 18q16-1 23 5-11 2-23-5Z"/><circle cx="80" cy="11" r="2"/><circle cx="55" cy="12" r="1.6"/><circle cx="97" cy="29" r="1.8"/></g>
+    </symbol>
+  </svg>
+  <main id="stage" aria-label="立体圣诞树与悬浮相册">
+    <div id="world">
+      <canvas id="scenery"></canvas>
+      <canvas id="particles"></canvas>
+      <canvas id="glints"></canvas>
+      <div id="cards"></div>
+    </div>
+    <div id="headline" hidden>
+      <div class="line"><svg><use href="#sprig"/></svg><h1></h1><svg><use href="#sprig"/></svg></div>
+      <p id="caption"></p>
+    </div>
+    <div id="dimmer"></div>
+    <div id="viewer" hidden><img alt=""></div>
+    <div id="aim" hidden></div>
+  </main>
+  <header>
+    <nav>
+      <button id="immerse" aria-label="进入沉浸模式" class="round" title="沉浸模式 · H" aria-keyshortcuts="h"><svg><use href="#corners"/></svg></button>
+      <button id="photos" aria-label="管理照片"><svg><use href="#photo"/></svg><span>照片</span></button>
+      <button id="camera" aria-pressed="false"><svg><use href="#hand"/></svg><span>开启手势</span></button>
+    </nav>
+  </header>
+  <button id="restore" hidden aria-label="退出沉浸模式">退出沉浸</button>
+  <aside id="tracking" hidden><canvas id="skeleton" width="176" height="128"></canvas><span id="status" role="status"></span></aside>
+  <footer>
+    <div class="row" id="normal">
+      <button id="toggle" class="primary"><svg><use href="#shine"/></svg><span>展开相册</span></button>
+      <button id="more" hidden><span></span><svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="row" id="viewControls" hidden>
+      <button id="previous" class="round" aria-label="上一张"><svg><use href="#arrow"/></svg></button>
+      <button id="back" class="primary">放回照片</button>
+      <button id="next" class="round" aria-label="下一张"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <p id="hint" aria-live="polite"></p>
+  </footer>
+  <div role="status" id="notice" hidden></div>
+  <dialog id="editor" aria-labelledby="albumTitle">
+    <div class="row"><h2 id="albumTitle">我的照片</h2><button class="round" id="cancel" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <p id="info"></p>
+    <div id="list"></div>
+    <input type="file" hidden multiple accept="image/jpeg,image/png,image/webp" id="files">
+    <div class="row actions">
+      <button id="add"><svg><use href="#photo"/></svg>添加照片</button>
+      <button id="apply" class="primary">查看相册</button>
+    </div>
+    <p id="importNote" role="status">可直接拖入照片，本次添加仅在当前页面有效。</p>
+  </dialog>
+  <script id="settings" type="application/json">
+  {
+    "title": "",
+    "caption": "",
+    "palette": "gold",
+    "count": 48000,
+    "ornaments": 0,
+    "perPage": 6,
+    "grouping": "balanced",
+    "frame": "glass",
+    "immersive": false,
+    "parallax": 1,
+    "spin": 0.15,
+    "orbit": 0.37,
+    "dustDensity": 1,
+    "dustGlow": 1,
+    "dustSpeed": 1.45,
+    "frameScale": 0.74,
+    "unfold": 1.55,
+    "fold": 1.18,
+    "focus": 0.46,
+    "hands": true,
+    "photos": []
+  }
+  </script>
+  <script src="scene.js"></script>
+  <script src="bloom.js"></script>
+  <script src="stardust.js"></script>
+  <script src="particles.js"></script>
+  <script src="postcards.js"></script>
+  <script src="frames.js"></script>
+  <script src="album.js"></script>
+  <script src="hands.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
