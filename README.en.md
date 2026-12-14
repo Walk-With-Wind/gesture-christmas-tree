@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-`gesture-christmas-tree` is an Agent Skill that turns your photos into a **3D Christmas tree made of light**. Use Codex or Python to build the interactive album, then share it as a single HTML file.
+Tuck your photos inside a **3D Christmas tree made of light**. The entire interactive album fits in a single HTML file that friends can open in their browser.
 
 <p align="center">
   <img src="assets/preview/tree.jpg" width="49%" alt="A Christmas tree made of light, wrapped in gold garlands against a starry sky">
@@ -15,23 +15,23 @@ Hand tracking needs an internet connection and camera permission. You can browse
 
 **Try it first.** [Download the ZIP](https://github.com/Walk-With-Wind/gesture-christmas-tree/archive/refs/heads/main.zip), extract it, and open `assets/template/index.html`. Click the tree to see the five winter postcards pictured above. The controls are in Chinese. To try your own pictures, choose **照片** (Photos) → **添加照片** (Add photos) → **查看相册** (View album).
 
-## Install and use with Codex
+## Installation and usage
 
-You'll need Git, Node.js with `npx`, and Python 3.9 or later. Run this [Skills CLI](https://skills.sh/docs/cli) command in the project where you want to make the album.
+Run the following command in your project directory and follow the prompts to choose where to install the skill. Installation requires Git and Node.js with `npx`. Building an album requires Python 3.9 or later.
 
 ```sh
-npx skills add Walk-With-Wind/gesture-christmas-tree -a codex
+npx skills add Walk-With-Wind/gesture-christmas-tree
 ```
 
-The default install location is `.agents/skills/gesture-christmas-tree/` in the current project. Add `-g` to install it for all your projects. In the Codex CLI or IDE extension, type `$` and select `gesture-christmas-tree`. If it doesn't appear, restart Codex. See the [Codex skills guide](https://developers.openai.com/codex/skills/) for details.
+To install manually, extract the ZIP linked above. Rename the folder containing `SKILL.md` to `gesture-christmas-tree` and move the entire folder into your environment's skills directory.
 
 Put the photos you want to share in a `photos/` folder in your project and try this prompt.
 
-> Use `$gesture-christmas-tree` to make `gift.html` from the photos in `./photos`. Title it “Our December” and add the caption “Let's watch the snow together again next year.” Use the ice blue palette, paper frames, and up to four photos per group. Keep both hand gestures and touch controls.
+> Use `gesture-christmas-tree` to turn the photos in `./photos` into a Christmas tree album and save it as `gift.html`. Title it “Our December” and add the caption “Let's watch the snow together again next year.” Use the ice blue palette, paper frames, and up to four photos per group. Keep both hand gestures and touch controls.
 
-Still choosing photos? Ask Codex to make a preview with the built-in illustrations.
+Still choosing photos? Try “Make a preview with the five built-in winter illustrations.”
 
-## Build with Python
+## Generate an HTML file directly
 
 This route only needs Git and Python 3.9+. The script uses the standard library. Run these commands in an empty directory, then open `demo.html` in your browser.
 

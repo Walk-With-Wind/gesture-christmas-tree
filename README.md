@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)
 
-`gesture-christmas-tree` 是一个把照片做成 **3D 粒子圣诞树相册** 的 Agent Skill。用 Codex 或 Python 生成一个 HTML 文件，就能把整本相册发给朋友。
+把照片藏进一棵随手势展开的 **3D 粒子圣诞树**。整本相册装在一个 HTML 文件里，发给朋友后，用浏览器打开就能看。
 
 <p align="center">
   <img src="assets/preview/tree.jpg" width="49%" alt="深蓝星空下，金色灯带缠绕着粒子圣诞树">
@@ -15,23 +15,23 @@
 
 **先试玩**　[下载源码 ZIP](https://github.com/Walk-With-Wind/gesture-christmas-tree/archive/refs/heads/main.zip)，解压后双击 `assets/template/index.html`。点一下树身，就能看到上图中的五幅冬日插画。想试自己的照片，点「照片」→「添加照片」→「查看相册」。
 
-## 安装并在 Codex 中使用
+## 安装与使用
 
-准备好 Git、Node.js（含 `npx`）和 Python 3.9 或更高版本。在要制作相册的项目目录运行 [Skills CLI](https://skills.sh/docs/cli) 安装命令。
+在项目目录运行以下命令，按提示选择安装位置。安装需要 Git 和 Node.js（含 `npx`），生成相册需要 Python 3.9 或更高版本。
 
 ```sh
-npx skills add Walk-With-Wind/gesture-christmas-tree -a codex
+npx skills add Walk-With-Wind/gesture-christmas-tree
 ```
 
-默认安装到当前项目的 `.agents/skills/gesture-christmas-tree/`。想在所有项目中使用，安装时加上 `-g` 即可。安装后在 Codex CLI 或 IDE 扩展中输入 `$`，选择 `gesture-christmas-tree`。如果列表没有更新，重启 Codex 再试。详见 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
+也可以手动安装。解压上面的 ZIP，将包含 `SKILL.md` 的文件夹重命名为 `gesture-christmas-tree`，把整个文件夹放入当前环境的技能目录。
 
-把想分享的照片放进项目里的 `photos/` 文件夹，试试这段提示词。
+把照片放进项目的 `photos/` 文件夹，然后试试这段提示词。
 
-> 用 `$gesture-christmas-tree` 把 `./photos` 里的照片做成 `gift.html`。标题写「我们的十二月」，寄语写「明年也一起看雪吧」。用冰蓝配色和纸质相框，每组最多 4 张，保留隔空手势和手机触控。
+> 请用 `gesture-christmas-tree` 把 `./photos` 里的照片做成圣诞树相册，保存为 `gift.html`。标题写「我们的十二月」，寄语写「明年也一起看雪吧」。用冰蓝配色和纸质相框，每组最多 4 张，保留隔空手势和手机触控。
 
-还没选好照片时，可以先让 Codex 用内置插画制作预览。
+还没选好照片时，可以先说「用内置的五幅冬日插画做一份预览」。
 
-## 直接用 Python 制作
+## 直接生成 HTML 文件
 
 只需要 Git 和 Python 3.9+，脚本只用标准库。在空目录运行下面两条命令，再双击生成的 `demo.html`。
 
